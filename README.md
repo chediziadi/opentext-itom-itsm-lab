@@ -1,5 +1,6 @@
 \# OpenText ITOM–ITSM Integration Lab
 
+![CI](https://github.com/chediziadi/opentext-itom-itsm-lab/actions/workflows/tests.yml/badge.svg)
 
 
 A Python-based integration lab demonstrating how ITOM monitoring events can be processed, correlated, audited, and synchronized with an ITSM platform.

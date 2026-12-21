@@ -1,0 +1,66 @@
+
+name: ITOM-ITSM Integration Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run automated tests
+    runs-on: ubuntu-latest
+
+    env:
+      ENVIRONMENT: test
+      SIMULATION_MODE: "true"
+      API_KEY: ci-admin-key
+      MONITORING_API_KEY: ci-monitoring-key
+      DATABASE_URL: sqlite:///./integration_test_itom_itsm_lab.db
+      INTEGRATION_API_URL: http://127.0.0.1:8001
+      SMAX_API_URL: http://127.0.0.1:8001/smax
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Start isolated integration server
+        run: |
+          nohup python -m uvicorn app.main:app \
+            --host 127.0.0.1 \
+            --port 8001 > server.log 2>&1 &
+
+          for i in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:8001/health; then
+              echo "Integration server is ready."
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "Integration server failed to start."
+          cat server.log
+          exit 1
+
+      - name: Run pytest
+        run: |
+          python -m pytest app/simulator/ -v
+
+      - name: Display server logs if tests fail
+        if: failure()
+        run: cat server.log

@@ -233,6 +233,8 @@ The demonstration verifies:
 
 All seven verification checks passed in the latest demonstration run.
 
+![Successful end-to-end integration demo](docs/screenshots/integration-demo.png)
+
 ### Simulation Scope
 
 This project uses a local SMAX API simulator to demonstrate outbound incident synchronization. It is an educational integration lab and is not connected to a live OpenText SMAX 26.2 environment. Native SMAX API compatibility and production deployment require separate validation.

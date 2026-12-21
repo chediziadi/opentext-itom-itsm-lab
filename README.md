@@ -179,6 +179,13 @@ flowchart TD
 | Uvicorn | ASGI server |
 
 
+## API Documentation
+
+The integration engine exposes its REST API through FastAPI and Swagger UI.
+
+![Swagger API Documentation](docs/screenshots/swagger-api.png)
+
+
 
 \## Project Structure
 

@@ -10,11 +10,11 @@ The project simulates an integration workflow involving \*\*OpenText Operations 
 
 
 
-> \*\*Project type:\*\* Educational integration lab / simulation  
+> \*\*Project type:\*\* Educational integration lab / simulation
 
-> \*\*Backend:\*\* Python, FastAPI, SQLAlchemy  
+> \*\*Backend:\*\* Python, FastAPI, SQLAlchemy
 
-> \*\*Database:\*\* SQLite  
+> \*\*Database:\*\* SQLite
 
 > \*\*Testing:\*\* Pytest
 
@@ -413,6 +413,3 @@ GitHub: \[@chediziadi](https://github.com/chediziadi)
 
 
 Repository: \[opentext-itom-itsm-lab](https://github.com/chediziadi/opentext-itom-itsm-lab)
-
-
-

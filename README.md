@@ -188,6 +188,58 @@ The integration engine exposes its REST API through FastAPI and Swagger UI.
 
 
 
+
+## End-to-End Integration Demo
+
+The project includes a runnable demonstration of the complete monitoring-to-incident workflow.
+
+### Demonstrated Workflow
+
+1. **OpsBridge:** Simulates a critical server failure (`SERVER_DOWN`).
+2. **Event Ingestion:** Sends the monitoring event to the FastAPI integration engine.
+3. **Event Processing:** Normalizes and processes the event.
+4. **Incident Management:** Creates a local incident with CRITICAL priority.
+5. **SMAX Synchronization:** Sends the incident to the local SMAX API simulator.
+6. **Verification:** Confirms that the local incident and simulated SMAX record match.
+7. **Audit Logging:** Displays the integration audit history.
+
+### Running the Demo
+
+Start the application in a PowerShell terminal:
+
+```powershell
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Open a second terminal, activate the project's virtual environment, and run:
+
+```powershell
+python -m app.simulator.demo
+```
+
+The demo generates a unique monitoring node for each execution and verifies the resulting event, incident, synchronization status, and audit records.
+
+### Successful Execution
+
+The demonstration verifies:
+
+- Event successfully processed.
+- Local incident successfully created.
+- CRITICAL incident priority.
+- Incident linked to its monitoring event.
+- Successful SMAX synchronization.
+- Simulated SMAX record successfully verified.
+- Integration audit history recorded.
+
+All seven verification checks passed in the latest demonstration run.
+
+### Simulation Scope
+
+This project uses a local SMAX API simulator to demonstrate outbound incident synchronization. It is an educational integration lab and is not connected to a live OpenText SMAX 26.2 environment. Native SMAX API compatibility and production deployment require separate validation.
+
+
+
+
 \## Project Structure
 
 

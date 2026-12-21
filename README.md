@@ -328,6 +328,22 @@ The API should be accessible at:
 The project uses Pytest.
 
 
+### Test Coverage
+
+The project includes 27 automated tests covering:
+
+- OpsBridge and NNMi event processing.
+- Cross-source event correlation.
+- Duplicate event detection.
+- Incident creation, escalation, and recovery.
+- SMAX synchronization and retry handling.
+- Audit logging.
+- Transaction rollback and failure handling.
+- API integration workflows.
+
+All 27 tests passed in the latest verified test run.
+
+
 
 Some integration tests communicate with a separate local integration server and SMAX simulator.
 
